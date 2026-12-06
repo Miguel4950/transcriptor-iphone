@@ -14,20 +14,19 @@
   <style>
     :root {
       --bg-oled: #000000;
-      --card-bg: #0c0c0f;
-      --card-elevated: #141419;
-      --card-inner: #070709;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-highlight: rgba(255, 255, 255, 0.18);
+      --bg-black: #070709;
+      --card-bg: #111115;
+      --card-elevated: #18181f;
+      --card-inner: #09090c;
+      --border-subtle: #222228;
+      --border-highlight: #363640;
       --text-white: #f5f5f7;
-      --text-muted: #8e8e93;
-      --text-dim: #58585e;
+      --text-muted: #86868b;
+      --text-dim: #525259;
       --ios-red: #ff3b30;
       --ios-green: #30d158;
       --ios-amber: #ff9f0a;
-      --ios-blue: #0a84ff;
       --spring-bounce: cubic-bezier(0.22, 1.32, 0.36, 1);
-      --spring-smooth: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     * {
@@ -51,22 +50,22 @@
     }
 
     /* =====================================================
-       PÍLDORA DYNAMIC ISLAND (SUPERIOR Y ARRASTRABLE EN IPHONE)
+       PÍLDORA DYNAMIC ISLAND (ALINEADA CON LA ISLA DEL IPHONE)
        ===================================================== */
     .dynamic-island-dock {
       position: sticky;
-      top: max(10px, env(safe-area-inset-top));
+      top: max(8px, env(safe-area-inset-top));
       z-index: 9000;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 4px 12px 0 12px;
+      padding: 4px 10px 0 10px;
       pointer-events: none;
     }
 
     .dynamic-island-dock.floating-free {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top));
+      top: max(10px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%);
       width: auto;
@@ -75,40 +74,39 @@
 
     .dynamic-island {
       pointer-events: auto;
-      width: min(94vw, 410px);
+      width: min(95vw, 424px);
       height: 58px;
-      background: #040406;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #030304;
+      border: 1px solid var(--border-highlight);
       border-radius: 999px;
-      padding: 0 9px 0 15px;
+      padding: 0 8px 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.92),
-        0 0 0 1px rgba(0, 0, 0, 0.95),
+        0 18px 42px rgba(0, 0, 0, 0.94),
+        0 0 0 1px rgba(0, 0, 0, 0.96),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition:
-        width 0.38s var(--spring-bounce),
-        height 0.34s var(--spring-bounce),
+        width 0.36s var(--spring-bounce),
         border-color 0.25s ease,
-        transform 0.25s var(--spring-bounce);
+        box-shadow 0.25s ease;
       touch-action: none;
     }
 
     .dynamic-island.rec-active {
-      width: min(96vw, 430px);
-      border-color: rgba(255, 59, 48, 0.48);
+      width: min(97vw, 436px);
+      border-color: rgba(255, 59, 48, 0.52);
       box-shadow:
         0 20px 48px rgba(0, 0, 0, 0.95),
-        0 0 24px rgba(255, 59, 48, 0.16);
+        0 0 24px rgba(255, 59, 48, 0.18);
     }
 
     .island-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
       cursor: grab;
       padding: 6px 0;
@@ -125,20 +123,20 @@
 
     .orb-halo {
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--ios-red);
       opacity: 0;
     }
 
     .orb-halo.pulsing {
-      animation: iosPulse 1.3s infinite ease-out;
+      animation: iosPulse 1.25s infinite ease-out;
     }
 
     @keyframes iosPulse {
-      0% { transform: scale(1); opacity: 0.7; }
-      100% { transform: scale(2.7); opacity: 0; }
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(2.6); opacity: 0; }
     }
 
     .orb-dot {
@@ -158,14 +156,14 @@
 
     .island-timer {
       font-family: "SF Mono", ui-monospace, Menlo, monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-white);
       font-variant-numeric: tabular-nums;
     }
 
     .island-status {
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 600;
       color: var(--text-muted);
       max-width: 72px;
@@ -177,7 +175,7 @@
     #miniWaveCanvas {
       flex: 1;
       height: 30px;
-      min-width: 54px;
+      min-width: 48px;
       display: block;
       pointer-events: none;
     }
@@ -190,21 +188,26 @@
     }
 
     .pill-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s var(--spring-bounce), background-color 0.16s ease;
+      transition: transform 0.16s var(--spring-bounce), background-color 0.16s ease, opacity 0.16s ease;
     }
 
-    .pill-btn:active {
+    .pill-btn:active:not(:disabled) {
       transform: scale(0.88);
+    }
+
+    .pill-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
 
     .pill-btn-white {
@@ -218,31 +221,32 @@
     }
 
     .pill-btn-dark {
-      background: #1a1a20;
+      background: #1b1b20;
       color: var(--text-white);
     }
 
     .pill-btn-green {
       background: var(--ios-green);
-      color: #000000;
+      color: #030304;
     }
 
     .pill-copy-chip {
-      height: 38px;
-      padding: 0 12px;
+      width: auto;
+      height: 36px;
+      padding: 0 11px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
     }
 
     .island-toast {
-      pointer-events: auto;
-      margin-top: 8px;
-      background: rgba(20, 20, 26, 0.96);
+      pointer-events: none;
+      margin-top: 7px;
+      background: rgba(17, 17, 21, 0.96);
       border: 1px solid var(--border-highlight);
       border-radius: 14px;
-      padding: 8px 15px;
-      font-size: 0.79rem;
+      padding: 8px 14px;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--text-white);
       max-width: 90vw;
@@ -252,10 +256,11 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
       opacity: 0;
       transform: translateY(-6px) scale(0.95);
-      transition: opacity 0.22s ease, transform 0.26s var(--spring-bounce);
+      transition: opacity 0.2s ease, transform 0.25s var(--spring-bounce);
     }
 
     .island-toast.show {
+      pointer-events: auto;
       opacity: 1;
       transform: translateY(0) scale(1);
     }
@@ -265,25 +270,33 @@
        ===================================================== */
     .iphone-shell {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
-      padding: 12px 16px max(28px, env(safe-area-inset-bottom)) 16px;
+      padding: 10px 16px max(28px, env(safe-area-inset-bottom)) 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 4px;
+      padding: 2px 2px;
+      gap: 8px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-white);
     }
 
     .brand-badge {
@@ -294,24 +307,70 @@
     }
 
     .pro-tag {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: #1c1c24;
+      background: var(--card-bg);
       color: var(--text-muted);
       border: 1px solid var(--border-subtle);
       letter-spacing: 0.4px;
     }
 
-    .btn-key-pill {
-      background: #141419;
+    .header-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-family: inherit;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Tip Safari permanente */
+    .safari-tip-card {
+      background: #101116;
+      border: 1px solid rgba(255, 159, 10, 0.42);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .safari-tip-card.hidden {
+      display: none;
+    }
+
+    .safari-tip-text {
+      font-size: 0.74rem;
+      line-height: 1.42;
+      color: var(--text-muted);
+    }
+
+    .safari-tip-text strong {
+      color: var(--text-white);
+    }
+
+    .safari-tip-close {
+      background: #1b1b22;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
@@ -319,7 +378,7 @@
     .ios-segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: #111116;
+      background: var(--card-bg);
       padding: 3px;
       border-radius: 13px;
       border: 1px solid var(--border-subtle);
@@ -339,55 +398,61 @@
     }
 
     .seg-btn.active {
-      background: #24242c;
+      background: #23232b;
       color: var(--text-white);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
 
     .tab-pane {
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .tab-pane.active {
       display: flex;
     }
 
-    /* Tarjetas iOS Pro */
+    /* Tarjetas Apple Pro Black */
     .ios-card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      padding: 15px 16px;
     }
 
     .monitor-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
+      gap: 10px;
+    }
+
+    .monitor-status-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .monitor-status-title {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--text-white);
     }
 
     .monitor-status-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .monitor-timer {
       font-family: "SF Mono", ui-monospace, Menlo, monospace;
-      font-size: 1.85rem;
+      font-size: 1.82rem;
       font-weight: 700;
       letter-spacing: -0.6px;
       font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     .wave-box {
@@ -395,7 +460,7 @@
       height: 76px;
       background: var(--card-inner);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 15px;
+      border-radius: 14px;
       overflow: hidden;
       padding: 4px 6px;
     }
@@ -409,7 +474,7 @@
     /* Botones principales para el pulgar en iPhone */
     .thumb-controls {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 10px;
     }
 
@@ -417,7 +482,7 @@
       appearance: none;
       -webkit-appearance: none;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 17px;
+      border-radius: 16px;
       padding: 15px 14px;
       font-family: inherit;
       font-size: 0.94rem;
@@ -435,16 +500,17 @@
     }
 
     .btn-ios:disabled {
-      opacity: 0.4;
+      opacity: 0.38;
+      cursor: default;
     }
 
     .btn-ios-white {
       background: var(--text-white);
-      color: #000000;
+      color: #030304;
     }
 
     .btn-ios-dark {
-      background: #191920;
+      background: #1b1b20;
       color: var(--text-white);
     }
 
@@ -455,22 +521,26 @@
 
     .btn-ios-green {
       background: var(--ios-green);
-      color: #000000;
+      color: #030304;
     }
 
     /* Botón Destacado Picture-in-Picture (Flotar sobre WhatsApp en iPhone) */
     .pip-banner-btn {
       width: 100%;
-      background: linear-gradient(180deg, #17171f 0%, #101016 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 12px 15px;
+      background: linear-gradient(180deg, #191922 0%, #111116 100%);
+      border: 1px solid var(--border-highlight);
+      border-radius: 17px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       color: var(--text-white);
       cursor: pointer;
       transition: transform 0.16s var(--spring-bounce), border-color 0.2s ease;
+    }
+
+    .pip-banner-btn.active-pip {
+      border-color: var(--ios-green);
     }
 
     .pip-banner-btn:active {
@@ -485,20 +555,20 @@
     }
 
     .pip-icon-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: #23232e;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       color: var(--text-white);
       flex-shrink: 0;
     }
 
     .pip-title {
-      font-size: 0.85rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--text-white);
     }
@@ -506,7 +576,8 @@
     .pip-desc {
       font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
+      line-height: 1.3;
     }
 
     /* Cuadro de Transcripción */
@@ -518,14 +589,14 @@
     }
 
     .transcript-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--text-muted);
     }
 
     .btn-mini-clear {
-      background: #18181f;
+      background: var(--card-inner);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       font-size: 0.72rem;
@@ -537,7 +608,7 @@
 
     #txtResult {
       width: 100%;
-      min-height: 155px;
+      min-height: 148px;
       background: var(--card-inner);
       color: var(--text-white);
       border: 1px solid rgba(255, 255, 255, 0.07);
@@ -561,12 +632,57 @@
       gap: 10px;
     }
 
+    /* Historial Reciente (aislado) */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-empty {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      padding: 4px 0;
+    }
+
+    .history-item {
+      background: var(--card-inner);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .history-item-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-time {
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .history-preview {
+      font-size: 0.82rem;
+      color: var(--text-white);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
     /* =====================================================
-       PESTAÑA 2: PÍLDORA NATIVA IOS (ATAJO + TOCAR ATRÁS 2 VECES)
+       PESTAÑA 2: ATAJO NATIVO IOS
        ===================================================== */
     .step-badge {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
@@ -579,7 +695,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin: 10px 0;
+      margin: 10px 0 0 0;
     }
 
     .recipe-block {
@@ -725,18 +841,18 @@
 
       <div class="island-actions">
         <button class="pill-btn pill-btn-white" id="btnPillRecord" title="Grabar / Finalizar">●</button>
-        <button class="pill-btn pill-btn-dark" id="btnPillContinue" title="Seguir Grabando / Pausar">+</button>
+        <button class="pill-btn pill-btn-dark" id="btnPillPause" title="Pausar / Reanudar" disabled>❚❚</button>
         <button class="pill-btn pill-btn-dark pill-copy-chip" id="btnPillCopy" title="Copiar todo">Copiar</button>
-        <button class="pill-btn pill-btn-dark" id="btnPillPip" title="Sacar Píldora Flotante sobre WhatsApp">⧉</button>
+        <button class="pill-btn pill-btn-dark" id="btnPillPip" title="Flotar Cápsula PiP sobre WhatsApp">⧉</button>
       </div>
     </div>
 
     <div class="island-toast" id="islandToast"></div>
   </div>
 
-  <!-- Lienzo Retina (720x220) y Video con pista de audio silenciosa para Picture-in-Picture real en iOS Safari -->
-  <canvas id="pipCanvas" width="720" height="220" style="position: fixed; left: -9999px; top: -9999px; pointer-events: none;"></canvas>
-  <video id="pipVideo" playsinline webkit-playsinline style="position: fixed; width: 2px; height: 2px; opacity: 0.01; left: -10px; bottom: -10px; pointer-events: none;"></video>
+  <!-- Canvas Retina (680x240) + Video con audio silencioso único para Picture-in-Picture en iOS Safari -->
+  <canvas id="pipCanvas" width="680" height="240" style="position: fixed; left: -9999px; top: -9999px; pointer-events: none;"></canvas>
+  <video id="pipVideo" playsinline webkit-playsinline muted autoplay style="position: fixed; width: 2px; height: 2px; opacity: 0.01; left: 0; bottom: 0; pointer-events: none;"></video>
 
   <!-- =====================================================
        INTERFAZ PRINCIPAL IPHONE PRO
@@ -744,29 +860,42 @@
   <main class="iphone-shell">
     <header class="top-header">
       <div class="brand-group">
+        <span class="brand-dot"></span>
         <span class="brand-badge">Transcriptor</span>
-        <span class="pro-tag">iPHONE PRO</span>
+        <span class="pro-tag">iPHONE</span>
       </div>
-      <button class="btn-key-pill" id="btnOpenSettings">
-        🔑 Clave: <span id="lblKeyState">...</span>
-      </button>
+      <div class="header-chips">
+        <button class="chip-btn" id="btnLangChip">Idioma: Auto</button>
+        <button class="chip-btn" id="btnOpenSettings">Clave: <span id="lblKeyState">...</span></button>
+      </div>
     </header>
+
+    <!-- Tip 1 sola vez para quitar el cartel de micrófono de Safari -->
+    <div class="safari-tip-card" id="safariTipCard">
+      <div class="safari-tip-text">
+        <strong>¿Safari te pregunta el micrófono cada vez?</strong> Toca el botón de página en la barra de Safari (<code>aA</code> o menú izquierdo) → <strong>Configuración del sitio web</strong> → <strong>Micrófono → Permitir</strong>. ¡Solo se hace 1 vez!
+      </div>
+      <button class="safari-tip-close" id="btnCloseTip" title="Ocultar aviso">✕</button>
+    </div>
 
     <!-- Selector de modo en iPhone -->
     <div class="ios-segmented">
-      <button class="seg-btn active" id="tabBtnStudio">Estudio &amp; Píldora PiP</button>
-      <button class="seg-btn" id="tabBtnShortcut"> Píldora Nativa iOS</button>
+      <button class="seg-btn active" id="tabBtnStudio">Cápsula &amp; Estudio PiP</button>
+      <button class="seg-btn" id="tabBtnShortcut"> Atajo Nativo</button>
     </div>
 
     <!-- =====================================================
-         PESTAÑA 1: ESTUDIO DE VOZ + PÍLDORA FLOTANTE PIP
+         PESTAÑA 1: ESTUDIO DE VOZ + CÁPSULA FLOTANTE PIP
          ===================================================== -->
     <div class="tab-pane active" id="paneStudio">
       <section class="ios-card">
         <div class="monitor-top">
           <div>
-            <div class="monitor-status-title" id="statusTitleText">Listo para grabar</div>
-            <div class="monitor-status-sub" id="statusSubtitle">Corte automático cada 2 min • Whisper Large v3</div>
+            <div class="monitor-status-row">
+              <span class="orb-dot" id="mainStatusDot"></span>
+              <span class="monitor-status-title" id="statusTitleText">Listo para grabar</span>
+            </div>
+            <div class="monitor-status-sub" id="statusSubtitle">Motor nativo iOS • Corte automático cada 2 min</div>
           </div>
           <div class="monitor-timer" id="lblMainTimer">00:00</div>
         </div>
@@ -781,24 +910,24 @@
         <button class="btn-ios btn-ios-white" id="btnMainRecord">
           Empezar Grabación
         </button>
-        <button class="btn-ios btn-ios-dark" id="btnMainContinue">
-          Seguir Grabando
+        <button class="btn-ios btn-ios-dark" id="btnMainPause" disabled>
+          Pausar
         </button>
       </section>
 
-      <!-- Botón para sacar la Píldora Flotante encima de WhatsApp / otras apps -->
+      <!-- Botón para sacar la Cápsula Flotante PiP encima de WhatsApp / otras apps -->
       <button class="pip-banner-btn" id="btnLaunchPipBanner">
         <div class="pip-banner-left">
           <div class="pip-icon-badge">⧉</div>
           <div>
-            <div class="pip-title">Flotar Píldora sobre WhatsApp (PiP)</div>
-            <div class="pip-desc">Saca la cápsula fuera de Safari mientras hablas en otras apps</div>
+            <div class="pip-title" id="pipBannerTitle">Flotar Cápsula sobre WhatsApp / Apps</div>
+            <div class="pip-desc" id="pipBannerDesc">Saca la píldora arrastrable fuera de Safari con ❚❚ para transcribir y ▶ para nueva toma</div>
           </div>
         </div>
         <span style="color: var(--text-muted); font-weight: 700;">↗</span>
       </button>
 
-      <!-- Tarjeta de Transcripción y Copiado en 1 Toque -->
+      <!-- Tarjeta de Transcripción -->
       <section class="ios-card">
         <div class="transcript-header">
           <span class="transcript-label">TRANSCRIPCIÓN <span id="lblWordCount" style="font-weight: 500; color: var(--text-dim);">• 0 palabras</span></span>
@@ -808,77 +937,60 @@
       </section>
 
       <section class="copy-row">
-        <button class="btn-ios btn-ios-white" id="btnMainCopy" style="flex: 1;">
+        <button class="btn-ios btn-ios-dark" id="btnMainCopy" style="flex: 1;">
           Copiar al Portapapeles
         </button>
         <button class="btn-ios btn-ios-dark" id="btnShareIos" style="width: 56px; padding: 0;" title="Compartir en WhatsApp / Notas">
           ↗
         </button>
       </section>
+
+      <!-- Historial Reciente aislado (nunca se mezcla con nuevas grabaciones) -->
+      <section class="ios-card">
+        <div class="transcript-header">
+          <span class="transcript-label">HISTORIAL RECIENTE</span>
+          <button class="btn-mini-clear" id="btnClearHistory" style="display: none;">Borrar</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
     </div>
 
     <!-- =====================================================
-         PESTAÑA 2: PÍLDORA NATIVA DE IPHONE (DYNAMIC ISLAND + TOCAR ATRÁS 2 VECES)
+         PESTAÑA 2: ATAJO NATIVO IOS
          ===================================================== -->
     <div class="tab-pane" id="paneShortcut">
       <section class="ios-card">
-        <span class="step-badge">100% NATIVO EN IPHONE SIN ABRIR SAFARI</span>
+        <span class="step-badge">OPCIONAL • DIRECTO CON TOCAR ATRÁS</span>
         <div class="monitor-status-title" style="margin-bottom: 6px;">
-          Usa la Dynamic Island real de tu iPhone encima de WhatsApp
+          Atajo Nativo en iPhone (0 MB de almacenamiento)
         </div>
         <div class="monitor-status-sub" style="line-height: 1.45;">
-          Al conectarlo con la app <strong>Atajos (Shortcuts)</strong> de tu iPhone, solo tendrás que <strong>tocar 2 veces la manzana detrás de tu iPhone</strong> estando dentro de WhatsApp: saldrá la píldora nativa de iOS arriba, grabará tu voz y dejará el texto ya copiado en tu portapapeles para darle a <em>Pegar</em>.
+          Si además quieres grabar sin abrir Safari tocando <strong>2 veces la manzana detrás del iPhone</strong>, conecta este Enlace Mágico con la app <strong>Atajos</strong>.
         </div>
 
         <input type="text" class="magic-url-box" id="inputMagicUrl" readonly />
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button class="btn-ios btn-ios-green" id="btnCopyMagicUrl" style="flex: 1; padding: 12px; font-size: 0.84rem; border-radius: 13px;">
-            1. Copiar Tu Enlace Mágico
+            1. Copiar Enlace Mágico
           </button>
           <a href="shortcuts://create-shortcut" class="btn-ios btn-ios-dark" style="padding: 12px 14px; font-size: 0.84rem; border-radius: 13px; text-decoration: none;">
             2. Abrir Atajos ↗
           </a>
         </div>
-      </section>
-
-      <section class="ios-card">
-        <div class="monitor-status-title" style="font-size: 0.9rem; margin-bottom: 4px;">
-          Cómo armar el Atajo en 25 segundos (una sola vez):
-        </div>
 
         <div class="shortcut-recipe">
           <div class="recipe-block">
             <div class="recipe-num">1</div>
-            <div class="recipe-text">
-              En la app <strong>Atajos</strong> de tu iPhone, toca <strong>+</strong> y agrega la acción <strong>Grabar audio</strong>.<br/>
-              <em>(En opciones pon: Iniciar grabación → <strong>Inmediatamente</strong>).</em>
-            </div>
+            <div class="recipe-text"><strong>Grabar audio</strong> (Calidad Normal, Iniciar: Inmediatamente, Finalizar: Al tocar).</div>
           </div>
-
           <div class="recipe-block">
             <div class="recipe-num">2</div>
-            <div class="recipe-text">
-              Agrega la acción <strong>Obtener contenido de URL</strong>:<br/>
-              • Pega tu <strong>Enlace Mágico</strong> copiado arriba.<br/>
-              • Método: <strong>POST</strong><br/>
-              • Cuerpo de solicitud: <strong>Archivo</strong> → elige la variable <strong>Audio grabado</strong>.
-            </div>
+            <div class="recipe-text"><strong>Obtener contenido de URL</strong> → pega el Enlace Mágico, Método <strong>POST</strong>, Cuerpo <strong>Archivo</strong> → <strong>Audio grabado</strong>.</div>
           </div>
-
           <div class="recipe-block">
             <div class="recipe-num">3</div>
-            <div class="recipe-text">
-              Agrega la acción <strong>Copiar en el portapapeles</strong> (copiará automáticamente el texto devuelto por Whisper Large v3).
-            </div>
-          </div>
-
-          <div class="recipe-block">
-            <div class="recipe-num">★</div>
-            <div class="recipe-text">
-              <strong>Actívalo con 2 toques detrás del iPhone:</strong><br/>
-              Ve a <em>Ajustes → Accesibilidad → Tocar → Tocar atrás → Doble toque</em> y selecciona tu Atajo. ¡Listo para siempre!
-            </div>
+            <div class="recipe-text"><strong>Copiar en el portapapeles</strong> + (opcional) <strong>Vibrar dispositivo</strong>.</div>
           </div>
         </div>
       </section>
@@ -906,40 +1018,54 @@
 
   <script>
     const STORAGE_KEY_NAME = 'transcriptor_iphone_groq_key';
-    const STORAGE_TEXT_BACKUP = 'transcriptor_iphone_text_backup';
-    const TARGET_SAMPLE_RATE = 16000;
-    const CHUNK_SECONDS = 120; // 2 minutos exactos (~3.66 MB < 22 MB)
-    const CHUNK_MAX_SAMPLES = TARGET_SAMPLE_RATE * CHUNK_SECONDS;
+    const STORAGE_LANG_KEY = 'transcriptor_iphone_lang';
+    const STORAGE_HISTORY_KEY = 'transcriptor_iphone_history_v1';
+    const STORAGE_TIP_DISMISSED = 'transcriptor_safari_tip_v1';
+
+    const CHUNK_DURATION_MS = 120000; // 2 minutos exactos (< 22 MB)
+    const MAX_HISTORY_ITEMS = 15;
 
     let serverHasApiKey = false;
+    let currentSessionId = 0;
     let isRecording = false;
     let isPaused = false;
     let isProcessing = false;
-    let appendMode = false;
 
     let accumulatedMs = 0;
     let lastResumeTimestamp = 0;
     let timerInterval = null;
+    let chunkRotateInterval = null;
     let toastTimeout = null;
+    let copyFeedbackTimer = null;
 
-    let mediaStream = null;
-    let audioContext = null;
-    let mediaSource = null;
-    let processorNode = null;
-    let muteGainNode = null;
+    // Audio compartido (único AudioContext para onda + PiP, sin conflictos en iOS)
+    let sharedAudioCtx = null;
+    let micStream = null;
+    let micSourceNode = null;
+    let micAnalyserNode = null;
+    let analyserDataArray = null;
 
-    let currentPcmSamples = [];
-    let currentSamplesCount = 0;
+    // Motor MediaRecorder nativo (o WAV fallback si no existe MediaRecorder)
+    let usingMediaRecorder = true;
+    let activeRecorder = null;
+    let recorderBlobs = [];
+    let chosenRecorderMime = '';
+    let fallbackProcessor = null;
+    let fallbackMuteGain = null;
+    let fallbackPcmChunks = [];
+    let fallbackSamplesCount = 0;
+
     let currentChunkIndex = 0;
     let activeChunkPromises = [];
-    let currentAudioLevel = 0;
-    let maxSessionLevel = 0;
-    let currentChunkLevel = 0;
-    let baseTextBeforeSession = '';
     let completedChunksMap = new Map();
+    let maxSessionLevel = 0;
+    let currentSegmentPeak = 0;
+    let currentAudioLevel = 0;
+
     let activeUploadsCount = 0;
     const uploadWaitQueue = [];
     let wakeLockSentinel = null;
+    let pendingAutoCopyText = '';
 
     // Elementos DOM
     const islandDock = document.getElementById('islandDock');
@@ -951,10 +1077,11 @@
     const islandToast = document.getElementById('islandToast');
 
     const btnPillRecord = document.getElementById('btnPillRecord');
-    const btnPillContinue = document.getElementById('btnPillContinue');
+    const btnPillPause = document.getElementById('btnPillPause');
     const btnPillCopy = document.getElementById('btnPillCopy');
     const btnPillPip = document.getElementById('btnPillPip');
 
+    const mainStatusDot = document.getElementById('mainStatusDot');
     const statusTitleText = document.getElementById('statusTitleText');
     const statusSubtitle = document.getElementById('statusSubtitle');
     const lblMainTimer = document.getElementById('lblMainTimer');
@@ -962,18 +1089,29 @@
     const txtResult = document.getElementById('txtResult');
 
     const btnMainRecord = document.getElementById('btnMainRecord');
-    const btnMainContinue = document.getElementById('btnMainContinue');
+    const btnMainPause = document.getElementById('btnMainPause');
     const btnMainCopy = document.getElementById('btnMainCopy');
     const btnShareIos = document.getElementById('btnShareIos');
     const btnClearText = document.getElementById('btnClearText');
     const btnLaunchPipBanner = document.getElementById('btnLaunchPipBanner');
+    const pipBannerTitle = document.getElementById('pipBannerTitle');
+    const pipBannerDesc = document.getElementById('pipBannerDesc');
+
+    const btnLangChip = document.getElementById('btnLangChip');
+    const safariTipCard = document.getElementById('safariTipCard');
+    const btnCloseTip = document.getElementById('btnCloseTip');
+    const historyListEl = document.getElementById('historyList');
+    const btnClearHistory = document.getElementById('btnClearHistory');
+
+    const pipCanvas = document.getElementById('pipCanvas');
+    const pipVideo = document.getElementById('pipVideo');
+    const mainCanvas = document.getElementById('mainWaveCanvas');
+    const miniCanvas = document.getElementById('miniWaveCanvas');
 
     const tabBtnStudio = document.getElementById('tabBtnStudio');
     const tabBtnShortcut = document.getElementById('tabBtnShortcut');
     const paneStudio = document.getElementById('paneStudio');
     const paneShortcut = document.getElementById('paneShortcut');
-    const inputMagicUrl = document.getElementById('inputMagicUrl');
-    const btnCopyMagicUrl = document.getElementById('btnCopyMagicUrl');
 
     const settingsModal = document.getElementById('settingsModal');
     const btnOpenSettings = document.getElementById('btnOpenSettings');
@@ -983,13 +1121,26 @@
     const inputApiKey = document.getElementById('inputApiKey');
     const modalKeyBanner = document.getElementById('modalKeyBanner');
     const lblKeyState = document.getElementById('lblKeyState');
+    const inputMagicUrl = document.getElementById('inputMagicUrl');
+    const btnCopyMagicUrl = document.getElementById('btnCopyMagicUrl');
 
-    const mainCanvas = document.getElementById('mainWaveCanvas');
-    const miniCanvas = document.getElementById('miniWaveCanvas');
-    const pipCanvas = document.getElementById('pipCanvas');
-    const pipVideo = document.getElementById('pipVideo');
+    // Service Worker actualizado
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        if ('caches' in window) {
+          caches.keys().then((keys) => {
+            keys.forEach((k) => {
+              if (k !== 'transcriptor-iphone-pro-v3') caches.delete(k);
+            });
+          }).catch(() => {});
+        }
+        navigator.serviceWorker.register('/sw.js').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
+      });
+    }
 
-    // Navegación entre pestañas iPhone
+    // Pestañas
     tabBtnStudio.addEventListener('click', () => {
       tabBtnStudio.classList.add('active');
       tabBtnShortcut.classList.remove('active');
@@ -1002,25 +1153,47 @@
       tabBtnStudio.classList.remove('active');
       paneShortcut.classList.add('active');
       paneStudio.classList.remove('active');
-      refreshMagicUrlField();
+      refreshMagicUrl();
     });
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
+    // Tip Safari
+    if (localStorage.getItem(STORAGE_TIP_DISMISSED) === '1') {
+      safariTipCard.classList.add('hidden');
+    }
+    btnCloseTip.addEventListener('click', () => {
+      safariTipCard.classList.add('hidden');
+      try { localStorage.setItem(STORAGE_TIP_DISMISSED, '1'); } catch (e) {}
+    });
+
+    // Idioma
+    function getSelectedLanguage() {
+      const lang = (localStorage.getItem(STORAGE_LANG_KEY) || 'auto').trim();
+      return (lang === 'es' || lang === 'en') ? lang : 'auto';
     }
 
+    function updateLangChipUI() {
+      const lang = getSelectedLanguage();
+      btnLangChip.textContent = lang === 'es' ? 'Idioma: ES' : (lang === 'en' ? 'Idioma: EN' : 'Idioma: Auto');
+    }
+
+    btnLangChip.addEventListener('click', () => {
+      const curr = getSelectedLanguage();
+      const next = curr === 'auto' ? 'es' : (curr === 'es' ? 'en' : 'auto');
+      try { localStorage.setItem(STORAGE_LANG_KEY, next); } catch (e) {}
+      updateLangChipUI();
+      showIslandToast(next === 'es' ? 'Idioma fijado: Español' : (next === 'en' ? 'Idioma fijado: Inglés' : 'Idioma automático'));
+    });
+
+    // Clave API (cero hardcode)
     function getLocalApiKey() {
       return (localStorage.getItem(STORAGE_KEY_NAME) || '').trim();
     }
 
-    function refreshMagicUrlField() {
+    function refreshMagicUrl() {
       const origin = window.location.origin;
       const localKey = getLocalApiKey();
-      inputMagicUrl.value = localKey
-        ? `${origin}/api/transcribe?format=text&key=${encodeURIComponent(localKey)}`
-        : `${origin}/api/transcribe?format=text`;
+      const base = `${origin}/api/transcribe?format=text`;
+      inputMagicUrl.value = localKey ? `${base}&key=${encodeURIComponent(localKey)}` : base;
     }
 
     async function checkApiConnectionStatus() {
@@ -1034,24 +1207,31 @@
         serverHasApiKey = false;
       }
       updateKeyStatusUI();
-      refreshMagicUrlField();
+      refreshMagicUrl();
     }
 
     function updateKeyStatusUI() {
       const localKey = getLocalApiKey();
       if (localKey) {
         lblKeyState.textContent = 'Activa';
+        btnKeyChipStyle(true);
         modalKeyBanner.textContent = '✓ Clave guardada en tu iPhone (' + localKey.slice(0, 7) + '...)';
         modalKeyBanner.style.color = '#30d158';
       } else if (serverHasApiKey) {
         lblKeyState.textContent = 'Cloud';
-        modalKeyBanner.textContent = '✓ Conectado mediante GROQ_API_KEY en Vercel.';
+        btnKeyChipStyle(true);
+        modalKeyBanner.textContent = '✓ Conectado automáticamente vía Vercel (GROQ_API_KEY).';
         modalKeyBanner.style.color = '#30d158';
       } else {
-        lblKeyState.textContent = 'Configurar';
-        modalKeyBanner.textContent = 'Pega tu clave de Groq (gsk_...) abajo para guardarla en tu iPhone.';
+        lblKeyState.textContent = 'Falta';
+        btnKeyChipStyle(false);
+        modalKeyBanner.textContent = 'Pega tu clave Groq (gsk_...) abajo para empezar.';
         modalKeyBanner.style.color = '#ff9f0a';
       }
+    }
+
+    function btnKeyChipStyle(ok) {
+      btnOpenSettings.style.color = ok ? '#30d158' : '#ff9f0a';
     }
 
     function openKeyModal() {
@@ -1062,39 +1242,37 @@
 
     btnOpenSettings.addEventListener('click', openKeyModal);
     btnCloseModal.addEventListener('click', () => settingsModal.classList.remove('open'));
-
     btnSaveKey.addEventListener('click', () => {
       const val = inputApiKey.value.trim();
       if (!val) return;
       localStorage.setItem(STORAGE_KEY_NAME, val);
       updateKeyStatusUI();
-      refreshMagicUrlField();
+      refreshMagicUrl();
       settingsModal.classList.remove('open');
-      showIslandToast('✓ Clave API guardada en tu iPhone');
+      showIslandToast('✓ Clave API guardada');
     });
-
     btnClearKey.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY_NAME);
       inputApiKey.value = '';
       updateKeyStatusUI();
-      refreshMagicUrlField();
+      refreshMagicUrl();
     });
 
     btnCopyMagicUrl.addEventListener('click', async () => {
-      refreshMagicUrlField();
+      refreshMagicUrl();
       const url = inputMagicUrl.value;
       let ok = await copyTextSilently(url);
       if (!ok) {
-        inputMagicUrl.focus();
-        inputMagicUrl.select();
-        try { ok = document.execCommand('copy'); } catch (e) {}
+        try {
+          inputMagicUrl.focus();
+          inputMagicUrl.select();
+          ok = document.execCommand('copy');
+        } catch (e) {}
       }
       if (ok) {
-        btnCopyMagicUrl.textContent = '✓ Enlace Mágico Copiado';
-        showIslandToast('✓ Enlace Mágico copiado al portapapeles');
-        setTimeout(() => {
-          btnCopyMagicUrl.textContent = '1. Copiar Tu Enlace Mágico';
-        }, 2200);
+        btnCopyMagicUrl.textContent = '✓ Enlace Copiado';
+        showIslandToast('✓ Enlace Mágico copiado');
+        setTimeout(() => { btnCopyMagicUrl.textContent = '1. Copiar Enlace Mágico'; }, 2200);
       }
     });
 
@@ -1102,16 +1280,255 @@
       islandToast.textContent = msg;
       islandToast.classList.add('show');
       if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        islandToast.classList.remove('show');
-      }, 3400);
+      toastTimeout = setTimeout(() => { islandToast.classList.remove('show'); }, 3400);
     }
-
     islandToast.addEventListener('click', copyTextWithUserGesture);
 
     // =====================================================
-    // MOTOR DE COLA Y PROTECCIÓN PARA GRABACIONES LARGAS
+    // HISTORIAL RECIENTE AISLADO (ÚLTIMAS 15)
     // =====================================================
+    function loadHistory() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryEntry(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      const items = loadHistory();
+      if (items.length > 0 && items[0].text === clean) return;
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) +
+        ' • ' + now.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+      items.unshift({ text: clean, time: timeLabel });
+      if (items.length > MAX_HISTORY_ITEMS) items.length = MAX_HISTORY_ITEMS;
+      try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(items)); } catch (e) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const items = loadHistory();
+      historyListEl.innerHTML = '';
+      if (items.length === 0) {
+        btnClearHistory.style.display = 'none';
+        const empty = document.createElement('div');
+        empty.className = 'history-empty';
+        empty.textContent = 'Tus últimas 15 transcripciones aparecerán aquí por separado (nunca se pegan a una grabación nueva).';
+        historyListEl.appendChild(empty);
+        return;
+      }
+
+      btnClearHistory.style.display = 'inline-block';
+      items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+
+        const body = document.createElement('div');
+        body.className = 'history-item-body';
+        const t = document.createElement('div');
+        t.className = 'history-time';
+        t.textContent = item.time || '';
+        const p = document.createElement('div');
+        p.className = 'history-preview';
+        p.textContent = item.text || '';
+        body.appendChild(t);
+        body.appendChild(p);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn-mini-clear';
+        copyBtn.textContent = 'Copiar';
+        copyBtn.addEventListener('click', async () => {
+          const ok = await copyTextRobust(item.text);
+          if (ok) {
+            copyBtn.textContent = '✓';
+            copyBtn.style.color = '#30d158';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copiar';
+              copyBtn.style.color = '';
+            }, 1500);
+          }
+        });
+
+        row.appendChild(body);
+        row.appendChild(copyBtn);
+        historyListEl.appendChild(row);
+      });
+    }
+
+    btnClearHistory.addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_HISTORY_KEY); } catch (e) {}
+      renderHistory();
+    });
+
+    // =====================================================
+    // AUDIO CONTEXT ÚNICO + MEDIARECORDER NATIVO IPHONE
+    // =====================================================
+    function getOrCreateSharedAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!sharedAudioCtx && AudioCtx) {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx && sharedAudioCtx.state !== 'running') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    async function acquireMicStreamIfNeeded() {
+      if (micStream && micStream.active) {
+        const liveTracks = micStream.getAudioTracks().filter(t => t.readyState === 'live');
+        if (liveTracks.length > 0) return micStream;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+      } catch (e) {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+      return micStream;
+    }
+
+    function releaseMicStreamCompletely() {
+      disconnectMicAnalyser();
+      if (micStream) {
+        try { micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        micStream = null;
+      }
+    }
+
+    function setupMicAnalyser(stream) {
+      disconnectMicAnalyser();
+      try {
+        const ctx = getOrCreateSharedAudioContext();
+        if (!ctx) return;
+        micSourceNode = ctx.createMediaStreamSource(stream);
+        micAnalyserNode = ctx.createAnalyser();
+        micAnalyserNode.fftSize = 1024;
+        analyserDataArray = new Uint8Array(micAnalyserNode.fftSize);
+        micSourceNode.connect(micAnalyserNode);
+      } catch (e) {}
+    }
+
+    function disconnectMicAnalyser() {
+      if (fallbackProcessor) { try { fallbackProcessor.disconnect(); } catch (e) {} fallbackProcessor = null; }
+      if (fallbackMuteGain) { try { fallbackMuteGain.disconnect(); } catch (e) {} fallbackMuteGain = null; }
+      if (micSourceNode) { try { micSourceNode.disconnect(); } catch (e) {} micSourceNode = null; }
+      micAnalyserNode = null;
+      analyserDataArray = null;
+    }
+
+    function sampleLiveAudioLevel() {
+      if (!isRecording || isPaused) {
+        currentAudioLevel = 0;
+        return;
+      }
+      if (micAnalyserNode && analyserDataArray) {
+        micAnalyserNode.getByteTimeDomainData(analyserDataArray);
+        let peak = 0;
+        for (let i = 0; i < analyserDataArray.length; i += 2) {
+          const amp = Math.abs((analyserDataArray[i] - 128) / 128);
+          if (amp > peak) peak = amp;
+        }
+        const scaled = Math.min(1.0, peak * 3.0);
+        currentAudioLevel = Math.max(currentAudioLevel * 0.65, scaled);
+        if (scaled > maxSessionLevel) maxSessionLevel = scaled;
+        if (scaled > currentSegmentPeak) currentSegmentPeak = scaled;
+      }
+    }
+
+    function pickBestMediaRecorderMime() {
+      if (typeof MediaRecorder === 'undefined') return '';
+      const candidates = [
+        'audio/mp4',
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/ogg;codecs=opus'
+      ];
+      for (const mime of candidates) {
+        try {
+          if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mime)) return mime;
+        } catch (e) {}
+      }
+      return '';
+    }
+
+    function createAndStartMediaRecorder(stream) {
+      recorderBlobs = [];
+      chosenRecorderMime = pickBestMediaRecorderMime();
+      const opts = chosenRecorderMime ? { mimeType: chosenRecorderMime } : undefined;
+      const rec = opts ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+
+      rec.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) {
+          recorderBlobs.push(ev.data);
+        }
+      };
+
+      // En iOS Safari, usar stop() limpio al terminar cada tramo genera un MP4 100% válido
+      rec.start(1000);
+      return rec;
+    }
+
+    function stopMediaRecorderAndCollectBlob(rec) {
+      return new Promise((resolve) => {
+        if (!rec || rec.state === 'inactive') {
+          const fallbackType = chosenRecorderMime || 'audio/mp4';
+          resolve(recorderBlobs.length ? new Blob(recorderBlobs, { type: fallbackType }) : null);
+          return;
+        }
+        const finalize = () => {
+          const mimeType = rec.mimeType || chosenRecorderMime || 'audio/mp4';
+          const outBlob = recorderBlobs.length ? new Blob(recorderBlobs, { type: mimeType }) : null;
+          recorderBlobs = [];
+          resolve(outBlob);
+        };
+        rec.addEventListener('stop', finalize, { once: true });
+        try {
+          rec.stop();
+        } catch (e) {
+          finalize();
+        }
+      });
+    }
+
+    function encodeWavFromFloat32Chunks(float32Chunks, totalSamples, sampleRate) {
+      const bytesPerSample = 2;
+      const dataLength = totalSamples * bytesPerSample;
+      const buffer = new ArrayBuffer(44 + dataLength);
+      const view = new DataView(buffer);
+      function writeAscii(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+      writeAscii(0, 'RIFF');
+      view.setUint32(4, 36 + dataLength, true);
+      writeAscii(8, 'WAVE');
+      writeAscii(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * bytesPerSample, true);
+      view.setUint16(32, bytesPerSample, true);
+      view.setUint16(34, 16, true);
+      writeAscii(36, 'data');
+      view.setUint32(40, dataLength, true);
+      let offset = 44;
+      for (let c = 0; c < float32Chunks.length; c++) {
+        const chunk = float32Chunks[c];
+        for (let i = 0; i < chunk.length; i++) {
+          const s = Math.max(-1, Math.min(1, chunk[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
     function acquireUploadSlot() {
       if (activeUploadsCount < 2) {
         activeUploadsCount++;
@@ -1121,12 +1538,8 @@
     }
 
     function releaseUploadSlot() {
-      if (uploadWaitQueue.length > 0) {
-        const next = uploadWaitQueue.shift();
-        next();
-      } else {
-        activeUploadsCount = Math.max(0, activeUploadsCount - 1);
-      }
+      if (uploadWaitQueue.length > 0) uploadWaitQueue.shift()();
+      else activeUploadsCount = Math.max(0, activeUploadsCount - 1);
     }
 
     function isWhisperSilenceHallucination(text, chunkPeak) {
@@ -1141,16 +1554,14 @@
       return false;
     }
 
-    function recordProgressiveChunkCheckpoint(index, chunkText) {
-      if (!chunkText || !chunkText.trim()) return;
+    function recordProgressiveChunkCheckpoint(index, chunkText, sessionId) {
+      if (sessionId !== currentSessionId || !chunkText || !chunkText.trim()) return;
       completedChunksMap.set(index, chunkText.trim());
       const sortedIndices = Array.from(completedChunksMap.keys()).sort((a, b) => a - b);
-      const joinedSoFar = sortedIndices.map(k => completedChunksMap.get(k)).join(' ').trim();
-      const combined = baseTextBeforeSession ? (baseTextBeforeSession + ' ' + joinedSoFar) : joinedSoFar;
-
-      txtResult.value = combined;
-      try { localStorage.setItem(STORAGE_TEXT_BACKUP, combined); } catch (e) {}
+      const joined = sortedIndices.map(k => completedChunksMap.get(k)).join(' ').trim();
+      txtResult.value = joined;
       updateWordCount();
+      if (isPipActive) drawFloatingPipCanvas(isRecording && !isPaused, isProcessing);
     }
 
     async function requestWakeLock() {
@@ -1166,153 +1577,45 @@
       }
     }
 
-    function downsampleBuffer(buffer, inputSampleRate, outputSampleRate) {
-      if (outputSampleRate === inputSampleRate) return buffer;
-      const ratio = inputSampleRate / outputSampleRate;
-      const newLength = Math.round(buffer.length / ratio);
-      const result = new Float32Array(newLength);
-      let offsetResult = 0;
-      let offsetBuffer = 0;
-      while (offsetResult < result.length) {
-        const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
-        let accum = 0, count = 0;
-        for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
-          accum += buffer[i];
-          count++;
-        }
-        result[offsetResult] = count > 0 ? accum / count : 0;
-        offsetResult++;
-        offsetBuffer = nextOffsetBuffer;
-      }
-      return result;
-    }
-
-    function encodeWavFromFloat32Chunks(float32Chunks, totalSamples, sampleRate) {
-      const bytesPerSample = 2;
-      const dataLength = totalSamples * bytesPerSample;
-      const buffer = new ArrayBuffer(44 + dataLength);
-      const view = new DataView(buffer);
-
-      function writeAscii(offset, str) {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-      }
-
-      writeAscii(0, 'RIFF');
-      view.setUint32(4, 36 + dataLength, true);
-      writeAscii(8, 'WAVE');
-      writeAscii(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * bytesPerSample, true);
-      view.setUint16(32, bytesPerSample, true);
-      view.setUint16(34, 16, true);
-      writeAscii(36, 'data');
-      view.setUint32(40, dataLength, true);
-
-      let offset = 44;
-      for (let c = 0; c < float32Chunks.length; c++) {
-        const chunk = float32Chunks[c];
-        for (let i = 0; i < chunk.length; i++) {
-          const s = Math.max(-1, Math.min(1, chunk[i]));
-          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-          offset += 2;
-        }
-      }
-      return new Blob([buffer], { type: 'audio/wav' });
-    }
-
-    async function acquireMicrophoneStream() {
-      try {
-        return await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-        });
-      } catch (e) {
-        return await navigator.mediaDevices.getUserMedia({ audio: true });
-      }
-    }
-
-    async function startRecordingSession(append) {
-      if (isProcessing) return;
+    // =====================================================
+    // FLUJO PRINCIPAL DE GRABACIÓN (SIEMPRE LIMPIA DESDE CERO)
+    // =====================================================
+    async function startRecordingSession() {
+      if (isProcessing || isRecording) return false;
 
       const localKey = getLocalApiKey();
       if (!localKey && !serverHasApiKey) {
         openKeyModal();
-        return;
+        return false;
       }
 
-      // Pre-activar el stream de video PiP dentro del gesto de usuario de iOS
-      ensurePipStreamReady();
+      const sessionSnapshot = ++currentSessionId;
+      pendingAutoCopyText = '';
+
+      // Limpieza total: cada toma nueva arranca 100% desde cero
+      txtResult.value = '';
+      accumulatedMs = 0;
+      completedChunksMap.clear();
+      activeChunkPromises = [];
+      currentChunkIndex = 0;
+      maxSessionLevel = 0;
+      currentSegmentPeak = 0;
+      currentAudioLevel = 0;
+      updateWordCount();
+      updateTimerDisplay(0);
 
       try {
-        appendMode = append;
-        if (!append) {
-          txtResult.value = '';
-          localStorage.removeItem(STORAGE_TEXT_BACKUP);
-          baseTextBeforeSession = '';
-          accumulatedMs = 0;
-          updateWordCount();
-          updateTimerDisplay(0);
+        const stream = await acquireMicStreamIfNeeded();
+        if (sessionSnapshot !== currentSessionId) return false;
+
+        setupMicAnalyser(stream);
+        usingMediaRecorder = (typeof MediaRecorder !== 'undefined');
+
+        if (usingMediaRecorder) {
+          activeRecorder = createAndStartMediaRecorder(stream);
         } else {
-          baseTextBeforeSession = txtResult.value.trim();
+          startWavFallbackCapture(stream, sessionSnapshot);
         }
-
-        completedChunksMap.clear();
-        currentPcmSamples = [];
-        currentSamplesCount = 0;
-        currentChunkIndex = 0;
-        maxSessionLevel = 0;
-        currentChunkLevel = 0;
-        activeChunkPromises = [];
-
-        mediaStream = await acquireMicrophoneStream();
-
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        audioContext = new AudioCtx();
-        if (audioContext.state === 'suspended') await audioContext.resume();
-
-        audioContext.onstatechange = () => {
-          if (isRecording && !isPaused && audioContext && (audioContext.state === 'suspended' || audioContext.state === 'interrupted')) {
-            audioContext.resume().catch(() => {});
-          }
-        };
-
-        const inputRate = audioContext.sampleRate;
-        mediaSource = audioContext.createMediaStreamSource(mediaStream);
-        processorNode = audioContext.createScriptProcessor(2048, 1, 1);
-
-        muteGainNode = audioContext.createGain();
-        muteGainNode.gain.value = 0;
-
-        processorNode.onaudioprocess = (event) => {
-          if (!isRecording || isPaused) {
-            currentAudioLevel = 0;
-            return;
-          }
-
-          const inputData = event.inputBuffer.getChannelData(0);
-          let maxPeak = 0;
-          for (let i = 0; i < inputData.length; i += 2) {
-            const abs = Math.abs(inputData[i]);
-            if (abs > maxPeak) maxPeak = abs;
-          }
-          currentAudioLevel = Math.min(1.0, maxPeak * 2.8);
-          if (currentAudioLevel > maxSessionLevel) maxSessionLevel = currentAudioLevel;
-          if (currentAudioLevel > currentChunkLevel) currentChunkLevel = currentAudioLevel;
-
-          const downsampled = downsampleBuffer(inputData, inputRate, TARGET_SAMPLE_RATE);
-          currentPcmSamples.push(downsampled);
-          currentSamplesCount += downsampled.length;
-
-          if (currentSamplesCount >= CHUNK_MAX_SAMPLES) {
-            dispatchCurrentTwoMinuteChunk();
-          }
-        };
-
-        mediaSource.connect(processorNode);
-        processorNode.connect(muteGainNode);
-        muteGainNode.connect(audioContext.destination);
 
         isRecording = true;
         isPaused = false;
@@ -1322,68 +1625,118 @@
         if (timerInterval) clearInterval(timerInterval);
         timerInterval = setInterval(onTimerTick, 150);
 
-        setStatus(
-          append ? 'Siguiendo' : 'Grabando',
-          append ? 'Añadiendo al final de tu texto actual' : 'Corte y autoguardado cada 2 min (< 22 MB)',
-          'rec'
-        );
+        if (chunkRotateInterval) clearInterval(chunkRotateInterval);
+        chunkRotateInterval = setInterval(() => {
+          if (isRecording && !isPaused) rotateSegmentToWhisper(sessionSnapshot);
+        }, CHUNK_DURATION_MS);
+
+        setStatus('Grabando', 'Motor nativo iOS • Corte cada 2 min', 'rec');
         syncButtonsUI();
+        if (isPipActive) drawFloatingPipCanvas(true, false);
+        return true;
       } catch (err) {
-        cleanupAudioResources();
+        if (!isPipActive) releaseMicStreamCompletely();
         setStatus('Sin micrófono', 'Permite el micrófono en Safari', 'err');
-        showIslandToast('⚠️ Permite el acceso al micrófono en iPhone');
+        showIslandToast('⚠️ Activa el permiso del micrófono en Safari');
+        syncButtonsUI();
+        return false;
       }
     }
 
-    function pauseRecordingSession() {
+    function startWavFallbackCapture(stream, sessionSnapshot) {
+      const ctx = getOrCreateSharedAudioContext();
+      fallbackPcmChunks = [];
+      fallbackSamplesCount = 0;
+      const src = ctx.createMediaStreamSource(stream);
+      fallbackProcessor = ctx.createScriptProcessor(2048, 1, 1);
+      fallbackMuteGain = ctx.createGain();
+      fallbackMuteGain.gain.value = 0;
+
+      fallbackProcessor.onaudioprocess = (ev) => {
+        if (!isRecording || isPaused || sessionSnapshot !== currentSessionId) return;
+        const data = ev.inputBuffer.getChannelData(0);
+        fallbackPcmChunks.push(new Float32Array(data));
+        fallbackSamplesCount += data.length;
+      };
+      src.connect(fallbackProcessor);
+      fallbackProcessor.connect(fallbackMuteGain);
+      fallbackMuteGain.connect(ctx.destination);
+    }
+
+    async function rotateSegmentToWhisper(sessionSnapshot) {
+      if (!isRecording || isPaused || sessionSnapshot !== currentSessionId) return;
+      const segPeak = Math.max(currentSegmentPeak, currentAudioLevel);
+      currentSegmentPeak = 0;
+
+      let blob = null;
+      if (usingMediaRecorder && activeRecorder) {
+        const oldRec = activeRecorder;
+        activeRecorder = createAndStartMediaRecorder(micStream);
+        blob = await stopMediaRecorderAndCollectBlob(oldRec);
+      } else if (fallbackSamplesCount > 0) {
+        const ctxRate = sharedAudioCtx ? sharedAudioCtx.sampleRate : 16000;
+        const chunks = fallbackPcmChunks;
+        const total = fallbackSamplesCount;
+        fallbackPcmChunks = [];
+        fallbackSamplesCount = 0;
+        blob = encodeWavFromFloat32Chunks(chunks, total, ctxRate);
+      }
+
+      if (!blob || blob.size < 1800 || segPeak < 0.015) return;
+
+      const chunkIdx = ++currentChunkIndex;
+      const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+      setStatus(`Tramo #${chunkIdx + 1}`, `Autoguardando tramo #${chunkIdx} (${sizeMb} MB)...`, 'rec');
+      activeChunkPromises.push(sendAudioBlobToWhisper(blob, chunkIdx, segPeak, sessionSnapshot));
+    }
+
+    async function pauseRecordingSession() {
       if (!isRecording || isPaused) return;
+      const sessionSnapshot = currentSessionId;
       isPaused = true;
       accumulatedMs += Date.now() - lastResumeTimestamp;
       currentAudioLevel = 0;
+
+      // Finalizar limpiamente el segmento actual al pausar para evitar MP4 corruptos al reanudar
+      const segPeak = Math.max(currentSegmentPeak, 0.05);
+      currentSegmentPeak = 0;
+      if (usingMediaRecorder && activeRecorder) {
+        const recToStop = activeRecorder;
+        activeRecorder = null;
+        const blob = await stopMediaRecorderAndCollectBlob(recToStop);
+        if (blob && blob.size >= 1800 && segPeak >= 0.015) {
+          const chunkIdx = ++currentChunkIndex;
+          activeChunkPromises.push(sendAudioBlobToWhisper(blob, chunkIdx, segPeak, sessionSnapshot));
+        }
+      }
+
       setStatus('Pausado', 'Toca ▶ para seguir o ■ para transcribir', 'pause');
       syncButtonsUI();
+      if (isPipActive) drawFloatingPipCanvas(false, false);
     }
 
     async function resumeRecordingSession() {
       if (!isRecording || !isPaused) return;
-      if (audioContext && audioContext.state !== 'running') {
-        try { await audioContext.resume(); } catch (e) {}
+      try {
+        const stream = await acquireMicStreamIfNeeded();
+        setupMicAnalyser(stream);
+        if (usingMediaRecorder && !activeRecorder) {
+          activeRecorder = createAndStartMediaRecorder(stream);
+        }
+        isPaused = false;
+        lastResumeTimestamp = Date.now();
+        setStatus('Grabando', 'Grabación reanudada', 'rec');
+        syncButtonsUI();
+        if (isPipActive) drawFloatingPipCanvas(true, false);
+      } catch (e) {
+        setStatus('Error', 'No se pudo reanudar el micrófono', 'err');
       }
-      isPaused = false;
-      lastResumeTimestamp = Date.now();
-      setStatus('Grabando', 'Grabación reanudada sin perder audio', 'rec');
-      syncButtonsUI();
-    }
-
-    function dispatchCurrentTwoMinuteChunk() {
-      if (currentSamplesCount === 0 || currentPcmSamples.length === 0) return;
-
-      const chunkPeakSnapshot = currentChunkLevel;
-      currentChunkLevel = 0;
-
-      const samples = currentPcmSamples;
-      const total = currentSamplesCount;
-      currentPcmSamples = [];
-      currentSamplesCount = 0;
-
-      const chunkIdx = ++currentChunkIndex;
-      if (chunkPeakSnapshot < 0.022) return;
-
-      const wavBlob = encodeWavFromFloat32Chunks(samples, total, TARGET_SAMPLE_RATE);
-      const sizeMb = (wavBlob.size / (1024 * 1024)).toFixed(1);
-
-      setStatus(
-        `Tramo #${chunkIdx + 1}`,
-        `Autoguardando tramo #${chunkIdx} (${sizeMb} MB) en 2º plano...`,
-        'rec'
-      );
-
-      activeChunkPromises.push(sendWavChunkToWhisper(wavBlob, chunkIdx, chunkPeakSnapshot));
     }
 
     async function stopRecordingAndTranscribe() {
-      if (!isRecording) return;
+      if (!isRecording || isProcessing) return;
 
+      const sessionSnapshot = currentSessionId;
       if (!isPaused) accumulatedMs += Date.now() - lastResumeTimestamp;
 
       isRecording = false;
@@ -1391,88 +1744,100 @@
       isProcessing = true;
       currentAudioLevel = 0;
 
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      if (chunkRotateInterval) { clearInterval(chunkRotateInterval); chunkRotateInterval = null; }
 
       releaseWakeLock();
       syncButtonsUI();
-      setStatus('Transcribiendo', 'Procesando con Groq Whisper Large v3...', 'work');
+      setStatus('Transcribiendo', 'Procesando con Whisper Large v3...', 'work');
+      if (isPipActive) drawFloatingPipCanvas(false, true);
 
       try {
-        if (activeChunkPromises.length === 0 && maxSessionLevel < 0.025) {
-          cleanupAudioResources();
-          setStatus('Sin voz', 'No se detectó sonido en el micrófono', 'idle');
-          showIslandToast('No se detectó voz en el micrófono');
-          return;
-        }
+        const finalPeak = Math.max(currentSegmentPeak, maxSessionLevel);
+        currentSegmentPeak = 0;
 
-        if (currentSamplesCount > TARGET_SAMPLE_RATE / 5) {
-          const finalChunkPeak = currentChunkLevel;
-          const samples = currentPcmSamples;
-          const total = currentSamplesCount;
-          currentPcmSamples = [];
-          currentSamplesCount = 0;
-          currentChunkLevel = 0;
-
-          if (finalChunkPeak >= 0.022) {
+        if (usingMediaRecorder && activeRecorder) {
+          const recToStop = activeRecorder;
+          activeRecorder = null;
+          const finalBlob = await stopMediaRecorderAndCollectBlob(recToStop);
+          if (finalBlob && finalBlob.size >= 1200) {
             const chunkIdx = ++currentChunkIndex;
-            const wavBlob = encodeWavFromFloat32Chunks(samples, total, TARGET_SAMPLE_RATE);
-            activeChunkPromises.push(sendWavChunkToWhisper(wavBlob, chunkIdx, finalChunkPeak));
+            activeChunkPromises.push(sendAudioBlobToWhisper(finalBlob, chunkIdx, Math.max(finalPeak, 0.06), sessionSnapshot));
           }
+        } else if (!usingMediaRecorder && fallbackSamplesCount > 4000) {
+          const ctxRate = sharedAudioCtx ? sharedAudioCtx.sampleRate : 16000;
+          const blob = encodeWavFromFloat32Chunks(fallbackPcmChunks, fallbackSamplesCount, ctxRate);
+          fallbackPcmChunks = [];
+          fallbackSamplesCount = 0;
+          const chunkIdx = ++currentChunkIndex;
+          activeChunkPromises.push(sendAudioBlobToWhisper(blob, chunkIdx, Math.max(finalPeak, 0.06), sessionSnapshot));
         }
 
-        cleanupAudioResources();
+        // Si PiP está flotando, mantenemos el MediaStream vivo para poder iniciar otra toma con ▶ desde WhatsApp;
+        // si NO está en PiP, apagamos el micrófono por completo.
+        disconnectMicAnalyser();
+        if (!isPipActive) {
+          releaseMicStreamCompletely();
+        }
 
         if (activeChunkPromises.length === 0) {
-          setStatus('Muy corto', 'Habla al menos 1 segundo', 'idle');
+          setStatus('Muy corto', 'Habla al menos 1 segundo para transcribir', 'idle');
           return;
         }
 
         const results = await Promise.all(activeChunkPromises);
-        results.sort((a, b) => a.index - b.index);
+        if (sessionSnapshot !== currentSessionId) return;
 
+        results.sort((a, b) => a.index - b.index);
         const errors = results.filter(r => !r.success).map(r => r.error);
         const texts = results.filter(r => r.success && r.text.trim()).map(r => r.text.trim());
         const newTranscript = texts.join(' ').trim();
 
         if (newTranscript) {
-          txtResult.value = baseTextBeforeSession ? (baseTextBeforeSession + ' ' + newTranscript) : newTranscript;
-          try { localStorage.setItem(STORAGE_TEXT_BACKUP, txtResult.value); } catch (e) {}
+          txtResult.value = newTranscript;
           updateWordCount();
           txtResult.scrollTop = txtResult.scrollHeight;
+          saveHistoryEntry(newTranscript);
 
-          const copiedAuto = await copyTextSilently(txtResult.value);
+          const copiedAuto = await copyTextSilently(newTranscript);
           if (copiedAuto) {
+            pendingAutoCopyText = '';
             flashCopyFeedback();
-            setStatus('Copiado', 'Listo para pegar en WhatsApp o Notas', 'done');
-            showIslandToast('✓ Copiado automáticamente al portapapeles');
+            setStatus(errors.length > 0 ? `Copiado (${errors.length} aviso)` : 'Copiado', 'Listo para pegar en WhatsApp', 'done');
+            showIslandToast('✓ Copiado al portapapeles');
           } else {
-            setStatus('Listo para copiar', 'Toca "Copiar" en la píldora o abajo', 'done');
-            showIslandToast('✓ Transcrito: Toca aquí para copiar');
+            pendingAutoCopyText = newTranscript;
+            setStatus('Listo', isPipActive ? 'Toca ↖ en la píldora para copiar' : 'Toca Copiar abajo', 'done');
+            showIslandToast('✓ Transcrito — Toca Copiar');
           }
         } else if (errors.length > 0) {
           setStatus('Error', errors[0], 'err');
           showIslandToast('⚠️ ' + errors[0]);
         } else {
-          setStatus('Sin voz', 'Habla más cerca del micrófono', 'idle');
+          setStatus('Sin voz', 'No se detectó voz en el micrófono', 'idle');
+          showIslandToast('No se detectó voz clara');
         }
       } catch (err) {
         setStatus('Error', err.message || 'Fallo al transcribir', 'err');
       } finally {
         isProcessing = false;
         syncButtonsUI();
+        if (isPipActive) drawFloatingPipCanvas(false, false);
       }
     }
 
-    async function sendWavChunkToWhisper(wavBlob, index, chunkPeak) {
+    async function sendAudioBlobToWhisper(blob, index, chunkPeak, sessionId) {
       await acquireUploadSlot();
       try {
         const localKey = getLocalApiKey();
+        const lang = getSelectedLanguage();
         const MAX_ATTEMPTS = 4;
+        const mime = blob.type || 'audio/mp4';
+        const ext = mime.includes('wav') ? 'wav' : (mime.includes('webm') ? 'webm' : 'm4a');
 
         for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+          if (sessionId !== currentSessionId) return { index, success: false, error: 'Cancelado' };
+
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 90000);
 
@@ -1480,10 +1845,11 @@
             let res;
             if (localKey) {
               const formData = new FormData();
-              formData.append('file', wavBlob, `chunk_${index}.wav`);
+              formData.append('file', blob, `chunk_${index}.${ext}`);
               formData.append('model', 'whisper-large-v3');
               formData.append('temperature', '0');
               formData.append('response_format', 'json');
+              if (lang === 'es' || lang === 'en') formData.append('language', lang);
 
               res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
                 method: 'POST',
@@ -1492,10 +1858,11 @@
                 signal: controller.signal
               });
             } else {
-              res = await fetch('/api/transcribe', {
+              const langQuery = (lang === 'es' || lang === 'en') ? `?language=${lang}` : '';
+              res = await fetch(`/api/transcribe${langQuery}`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'audio/wav' },
-                body: wavBlob,
+                headers: { 'Content-Type': mime },
+                body: blob,
                 signal: controller.signal
               });
             }
@@ -1507,8 +1874,8 @@
               const status = res.status;
               const errMsg = (data.error && (data.error.message || data.error)) || `Error HTTP ${status}`;
               if (attempt < MAX_ATTEMPTS && (status === 429 || status >= 500 || status === 408)) {
-                const retryAfterSec = parseInt(res.headers.get('retry-after') || '0', 10);
-                const waitMs = retryAfterSec > 0 ? Math.min(15000, retryAfterSec * 1000) : attempt * 1600;
+                const retrySec = parseInt(res.headers.get('retry-after') || '0', 10);
+                const waitMs = retrySec > 0 ? Math.min(15000, retrySec * 1000) : attempt * 1600;
                 await new Promise(r => setTimeout(r, waitMs));
                 continue;
               }
@@ -1516,12 +1883,8 @@
             }
 
             let text = (data && data.text) ? String(data.text) : '';
-            if (isWhisperSilenceHallucination(text, chunkPeak)) {
-              text = '';
-            }
-            if (text.trim()) {
-              recordProgressiveChunkCheckpoint(index, text);
-            }
+            if (isWhisperSilenceHallucination(text, chunkPeak)) text = '';
+            if (text.trim()) recordProgressiveChunkCheckpoint(index, text, sessionId);
             return { index, success: true, text };
           } catch (err) {
             clearTimeout(timeoutId);
@@ -1537,14 +1900,9 @@
       }
     }
 
-    function cleanupAudioResources() {
-      if (processorNode) { try { processorNode.disconnect(); } catch (e) {} processorNode = null; }
-      if (muteGainNode) { try { muteGainNode.disconnect(); } catch (e) {} muteGainNode = null; }
-      if (mediaSource) { try { mediaSource.disconnect(); } catch (e) {} mediaSource = null; }
-      if (mediaStream) { try { mediaStream.getTracks().forEach(t => t.stop()); } catch (e) {} mediaStream = null; }
-      if (audioContext) { try { audioContext.close(); } catch (e) {} audioContext = null; }
-    }
-
+    // =====================================================
+    // PORTAPAPELES Y AUTO-COPIADO AL VOLVER DE WHATSAPP
+    // =====================================================
     async function copyTextSilently(text) {
       if (!text || !text.trim()) return false;
       try {
@@ -1556,45 +1914,72 @@
       return false;
     }
 
-    async function copyTextWithUserGesture() {
-      const text = txtResult.value.trim();
-      if (!text) {
-        showIslandToast('Graba algo primero para copiar');
-        return;
-      }
-
-      let copied = await copyTextSilently(text);
+    async function copyTextRobust(text) {
+      const clean = (text || '').trim();
+      if (!clean) return false;
+      let copied = await copyTextSilently(clean);
       if (!copied) {
         try {
           const temp = document.createElement('textarea');
-          temp.value = text;
+          temp.value = clean;
           temp.style.position = 'fixed';
           temp.style.opacity = '0';
           document.body.appendChild(temp);
           temp.focus();
           temp.select();
-          temp.setSelectionRange(0, text.length);
+          temp.setSelectionRange(0, clean.length);
           copied = document.execCommand('copy');
           document.body.removeChild(temp);
         } catch (e) {}
       }
+      return copied;
+    }
 
+    async function copyTextWithUserGesture() {
+      const text = (txtResult.value || '').trim();
+      if (!text) {
+        showIslandToast('Graba algo primero para copiar');
+        return;
+      }
+      const copied = await copyTextRobust(text);
       if (copied) {
+        pendingAutoCopyText = '';
         flashCopyFeedback();
         setStatus('Copiado', 'Listo para pegar en WhatsApp', 'done');
         showIslandToast('✓ Copiado al portapapeles de tu iPhone');
       }
     }
 
+    async function tryFlushPendingAutoCopy() {
+      if (!pendingAutoCopyText) return;
+      const ok = await copyTextRobust(pendingAutoCopyText);
+      if (ok) {
+        pendingAutoCopyText = '';
+        flashCopyFeedback();
+        setStatus('Copiado', 'Copiado automáticamente al volver', 'done');
+        showIslandToast('✓ Texto copiado al portapapeles');
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        tryFlushPendingAutoCopy();
+        if (isRecording && !isPaused) requestWakeLock();
+      }
+    });
+    window.addEventListener('focus', tryFlushPendingAutoCopy);
+    window.addEventListener('pointerdown', tryFlushPendingAutoCopy, { passive: true });
+
     function flashCopyFeedback() {
+      if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
       btnMainCopy.textContent = '✓ Copiado al Portapapeles';
       btnMainCopy.className = 'btn-ios btn-ios-green';
       btnPillCopy.textContent = '✓';
       btnPillCopy.className = 'pill-btn pill-btn-green pill-copy-chip';
 
-      setTimeout(() => {
+      copyFeedbackTimer = setTimeout(() => {
         btnMainCopy.textContent = 'Copiar al Portapapeles';
-        btnMainCopy.className = 'btn-ios btn-ios-white';
+        btnMainCopy.className = 'btn-ios btn-ios-dark';
         btnPillCopy.textContent = 'Copiar';
         btnPillCopy.className = 'pill-btn pill-btn-dark pill-copy-chip';
       }, 1800);
@@ -1602,10 +1987,7 @@
 
     btnShareIos.addEventListener('click', async () => {
       const text = txtResult.value.trim();
-      if (!text) {
-        showIslandToast('Aún no hay texto para compartir');
-        return;
-      }
+      if (!text) { showIslandToast('Aún no hay texto para compartir'); return; }
       if (navigator.share) {
         try { await navigator.share({ text }); } catch (e) {}
       } else {
@@ -1615,45 +1997,44 @@
 
     function handleRecordToggle() {
       if (isProcessing) return;
-      if (!isRecording) startRecordingSession(false);
+      if (!isRecording) startRecordingSession();
       else stopRecordingAndTranscribe();
     }
 
-    function handleContinueOrPauseToggle() {
-      if (isProcessing) return;
-      if (!isRecording) startRecordingSession(true);
-      else if (!isPaused) pauseRecordingSession();
+    function handlePauseResumeToggle() {
+      if (isProcessing || !isRecording) return;
+      if (!isPaused) pauseRecordingSession();
       else resumeRecordingSession();
     }
 
     btnMainRecord.addEventListener('click', handleRecordToggle);
     btnPillRecord.addEventListener('click', handleRecordToggle);
-    btnMainContinue.addEventListener('click', handleContinueOrPauseToggle);
-    btnPillContinue.addEventListener('click', handleContinueOrPauseToggle);
+    btnMainPause.addEventListener('click', handlePauseResumeToggle);
+    btnPillPause.addEventListener('click', handlePauseResumeToggle);
     btnMainCopy.addEventListener('click', copyTextWithUserGesture);
     btnPillCopy.addEventListener('click', copyTextWithUserGesture);
 
     btnClearText.addEventListener('click', () => {
+      currentSessionId++;
       txtResult.value = '';
-      localStorage.removeItem(STORAGE_TEXT_BACKUP);
+      pendingAutoCopyText = '';
       accumulatedMs = 0;
       updateTimerDisplay(0);
       updateWordCount();
-      setStatus('Listo para grabar', 'Corte automático cada 2 min • Whisper Large v3', 'idle');
+      setStatus('Listo para grabar', 'Motor nativo iOS • Corte automático cada 2 min', 'idle');
     });
 
-    txtResult.addEventListener('input', () => {
-      localStorage.setItem(STORAGE_TEXT_BACKUP, txtResult.value);
-      updateWordCount();
-    });
+    txtResult.addEventListener('input', updateWordCount);
 
     function syncButtonsUI() {
       if (isProcessing) {
         dynamicIsland.classList.add('rec-active');
         btnMainRecord.disabled = true;
-        btnMainContinue.disabled = true;
+        btnMainPause.disabled = true;
+        btnMainCopy.disabled = true;
         btnPillRecord.disabled = true;
-        btnPillContinue.disabled = true;
+        btnPillPause.disabled = true;
+        btnPillCopy.disabled = true;
 
         btnMainRecord.textContent = 'Transcribiendo...';
         btnMainRecord.className = 'btn-ios btn-ios-dark';
@@ -1661,9 +2042,11 @@
       } else if (isRecording) {
         dynamicIsland.classList.add('rec-active');
         btnMainRecord.disabled = false;
-        btnMainContinue.disabled = false;
+        btnMainPause.disabled = false;
+        btnMainCopy.disabled = false;
         btnPillRecord.disabled = false;
-        btnPillContinue.disabled = false;
+        btnPillPause.disabled = false;
+        btnPillCopy.disabled = false;
 
         btnMainRecord.textContent = 'Finalizar Grabación';
         btnMainRecord.className = 'btn-ios btn-ios-red';
@@ -1671,32 +2054,34 @@
         btnPillRecord.className = 'pill-btn pill-btn-red';
 
         if (isPaused) {
-          btnMainContinue.textContent = 'Seguir Grabando';
-          btnMainContinue.className = 'btn-ios btn-ios-white';
-          btnPillContinue.textContent = '▶';
-          btnPillContinue.className = 'pill-btn pill-btn-white';
+          btnMainPause.textContent = 'Reanudar';
+          btnMainPause.className = 'btn-ios btn-ios-white';
+          btnPillPause.textContent = '▶';
+          btnPillPause.className = 'pill-btn pill-btn-white';
         } else {
-          btnMainContinue.textContent = 'Pausar';
-          btnMainContinue.className = 'btn-ios btn-ios-dark';
-          btnPillContinue.textContent = '❚❚';
-          btnPillContinue.className = 'pill-btn pill-btn-dark';
+          btnMainPause.textContent = 'Pausar';
+          btnMainPause.className = 'btn-ios btn-ios-dark';
+          btnPillPause.textContent = '❚❚';
+          btnPillPause.className = 'pill-btn pill-btn-dark';
         }
       } else {
         dynamicIsland.classList.remove('rec-active');
         btnMainRecord.disabled = false;
-        btnMainContinue.disabled = false;
+        btnMainPause.disabled = true;
+        btnMainCopy.disabled = false;
         btnPillRecord.disabled = false;
-        btnPillContinue.disabled = false;
+        btnPillPause.disabled = true;
+        btnPillCopy.disabled = false;
 
         btnMainRecord.textContent = 'Empezar Grabación';
         btnMainRecord.className = 'btn-ios btn-ios-white';
         btnPillRecord.textContent = '●';
         btnPillRecord.className = 'pill-btn pill-btn-white';
 
-        btnMainContinue.textContent = 'Seguir Grabando';
-        btnMainContinue.className = 'btn-ios btn-ios-dark';
-        btnPillContinue.textContent = '+';
-        btnPillContinue.className = 'pill-btn pill-btn-dark';
+        btnMainPause.textContent = 'Pausar';
+        btnMainPause.className = 'btn-ios btn-ios-dark';
+        btnPillPause.textContent = '❚❚';
+        btnPillPause.className = 'pill-btn pill-btn-dark';
       }
     }
 
@@ -1709,6 +2094,7 @@
       if (tag === 'rec' || tag === 'err') dotColor = 'var(--ios-red)';
       else if (tag === 'pause' || tag === 'work') dotColor = 'var(--ios-amber)';
 
+      mainStatusDot.style.background = dotColor;
       pillStatusDot.style.background = dotColor;
       lblPillState.style.color = (tag === 'idle' || tag === 'done') ? 'var(--text-muted)' : dotColor;
 
@@ -1731,12 +2117,12 @@
     }
 
     function updateWordCount() {
-      const t = txtResult.value.trim();
+      const t = (txtResult.value || '').trim();
       const count = t ? t.split(/\s+/).length : 0;
       lblWordCount.textContent = `• ${count} palabra${count === 1 ? '' : 's'}`;
     }
 
-    // Arrastre libre de la Píldora Dynamic Island por la pantalla del iPhone
+    // Arrastre libre de la Píldora Dynamic Island dentro de la app
     (function enableIslandDrag() {
       const handle = document.getElementById('pillDragHandle');
       let dragging = false, startX = 0, startY = 0, initLeft = 0, initTop = 0;
@@ -1768,14 +2154,14 @@
     })();
 
     // =====================================================
-    // MOTOR PICTURE-IN-PICTURE (PIP) REAL PARA IPHONE SAFARI
-    // Combina Canvas 30fps + Pista de Audio Silenciosa WebAudio
+    // CÁPSULA FLOTANTE PICTURE-IN-PICTURE (PIP) SIEMPRE VIVA EN WHATSAPP
     // =====================================================
     const mainCurrent = new Array(38).fill(4);
     const miniCurrent = new Array(16).fill(4);
     let phase = 0;
     let isPipActive = false;
     let pipStreamInitialized = false;
+    let pipBgRenderInterval = null;
 
     function drawFloatingPipCanvas(activeRec, processing) {
       const ctx = pipCanvas.getContext('2d');
@@ -1786,7 +2172,7 @@
       ctx.fillRect(0, 0, w, h);
 
       ctx.fillStyle = '#09090d';
-      ctx.strokeStyle = activeRec ? 'rgba(255, 59, 48, 0.65)' : 'rgba(255, 255, 255, 0.18)';
+      ctx.strokeStyle = activeRec ? 'rgba(255, 59, 48, 0.72)' : (processing ? 'rgba(255, 159, 10, 0.65)' : 'rgba(255, 255, 255, 0.22)');
       ctx.lineWidth = 3;
       if (ctx.roundRect) {
         ctx.beginPath();
@@ -1798,10 +2184,10 @@
       }
 
       const dotX = 62;
-      const dotY = 74;
+      const dotY = 78;
       if (activeRec) {
         const pulseR = 14 + 8 * (0.5 + 0.5 * Math.sin(phase * 1.4));
-        ctx.fillStyle = 'rgba(255, 59, 48, 0.3)';
+        ctx.fillStyle = 'rgba(255, 59, 48, 0.34)';
         ctx.beginPath();
         ctx.arc(dotX, dotY, pulseR, 0, Math.PI * 2);
         ctx.fill();
@@ -1809,18 +2195,19 @@
 
       ctx.fillStyle = activeRec ? '#ff3b30' : (processing ? '#ff9f0a' : '#30d158');
       ctx.beginPath();
-      ctx.arc(dotX, dotY, 9, 0, Math.PI * 2);
+      ctx.arc(dotX, dotY, 10, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#f5f5f7';
-      ctx.font = 'bold 34px "SF Mono", Menlo, monospace';
-      ctx.fillText(lblPillTimer.textContent || '00:00', 90, 72);
+      ctx.font = 'bold 36px "SF Mono", Menlo, monospace';
+      ctx.fillText(lblPillTimer.textContent || '00:00', 90, 76);
 
-      ctx.fillStyle = activeRec ? '#ff453a' : (processing ? '#ff9f0a' : '#8e8e93');
-      ctx.font = '600 19px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText((lblPillState.textContent || 'LISTO').toUpperCase(), 90, 100);
+      ctx.fillStyle = activeRec ? '#ff453a' : (processing ? '#ff9f0a' : '#30d158');
+      ctx.font = '700 18px -apple-system, BlinkMacSystemFont, sans-serif';
+      const stateStr = activeRec ? 'GRABANDO' : (processing ? 'TRANSCRIBIENDO' : (lblPillState.textContent || 'LISTO').toUpperCase());
+      ctx.fillText(stateStr, 90, 106);
 
-      const waveStartX = 290;
+      const waveStartX = 285;
       const waveWidth = w - waveStartX - 44;
       const count = miniCurrent.length;
       const step = waveWidth / count;
@@ -1832,34 +2219,39 @@
       else ctx.fillStyle = '#ffffff';
 
       for (let i = 0; i < count; i++) {
-        const bh = Math.max(8, Math.min(68, miniCurrent[i] * 2.5));
+        const bh = Math.max(8, Math.min(72, miniCurrent[i] * 2.7));
         const bx = waveStartX + i * step;
-        const by = 74 - bh / 2;
+        const by = 78 - bh / 2;
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(bx, by, barW, bh, 4);
         else ctx.rect(bx, by, barW, bh);
         ctx.fill();
       }
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(42, 132);
-      ctx.lineTo(w - 42, 132);
+      ctx.moveTo(40, 138);
+      ctx.lineTo(w - 40, 138);
       ctx.stroke();
 
       const currentTranscript = (txtResult.value || '').replace(/\s+/g, ' ').trim();
-      ctx.fillStyle = currentTranscript ? '#30d158' : '#8e8e93';
+      ctx.fillStyle = pendingAutoCopyText ? '#ff9f0a' : (currentTranscript ? '#30d158' : '#8e8e93');
       ctx.font = '600 19px -apple-system, BlinkMacSystemFont, sans-serif';
 
-      let bottomLine = 'Toca ❚❚ aquí para transcribir • Toca ↖ para copiar';
+      let bottomLine = activeRec
+        ? 'Toca ❚❚ abajo para transcribir tu voz'
+        : 'Toca ▶ abajo para nueva grabación limpia';
+
       if (processing) {
-        bottomLine = 'Transcribiendo con Groq Whisper Large v3...';
+        bottomLine = 'Procesando audio con Groq Whisper Large v3...';
+      } else if (pendingAutoCopyText) {
+        bottomLine = '✓ Listo • Toca ↖ en la esquina para copiar ya';
       } else if (currentTranscript) {
-        const tail = currentTranscript.length > 48 ? ('…' + currentTranscript.slice(-48)) : currentTranscript;
+        const tail = currentTranscript.length > 44 ? ('…' + currentTranscript.slice(-44)) : currentTranscript;
         bottomLine = '✓ ' + tail;
       }
-      ctx.fillText(bottomLine, 44, 172);
+      ctx.fillText(bottomLine, 42, 182);
     }
 
     function ensurePipStreamReady() {
@@ -1869,21 +2261,23 @@
         const canvasStream = pipCanvas.captureStream ? pipCanvas.captureStream(30) : null;
         if (!canvasStream) return false;
 
-        // Añadir pista de audio silenciosa para que iOS Safari habilite PiP y controles en 2º plano
+        // Usa el MISMO AudioContext compartido (cero conflictos con el micrófono)
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          const silentCtx = new AudioCtx();
-          const osc = silentCtx.createOscillator();
-          const gain = silentCtx.createGain();
-          gain.gain.value = 0.00001;
-          const dest = silentCtx.createMediaStreamDestination();
-          osc.connect(gain);
-          gain.connect(dest);
-          osc.start();
-          const audioTrack = dest.stream.getAudioTracks()[0];
-          if (audioTrack) canvasStream.addTrack(audioTrack);
+          const ctx = getOrCreateSharedAudioContext();
+          if (ctx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            gain.gain.value = 0.00001;
+            const dest = ctx.createMediaStreamDestination();
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start();
+            const audioTrack = dest.stream.getAudioTracks()[0];
+            if (audioTrack) canvasStream.addTrack(audioTrack);
+          }
         } catch (e) {}
 
+        pipVideo.muted = true;
         pipVideo.srcObject = canvasStream;
         pipStreamInitialized = true;
         pipVideo.play().catch(() => {});
@@ -1891,14 +2285,14 @@
         if ('mediaSession' in navigator) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
-              title: 'Transcriptor iPhone Pro',
-              artist: 'Toca Pausa para transcribir con Whisper v3'
+              title: 'Transcriptor Cápsula PiP',
+              artist: '❚❚ Parar y transcribir • ▶ Nueva grabación'
             });
             navigator.mediaSession.setActionHandler('pause', () => {
-              if (isRecording) stopRecordingAndTranscribe();
+              if (isRecording && !isProcessing) stopRecordingAndTranscribe();
             });
             navigator.mediaSession.setActionHandler('play', () => {
-              if (!isRecording && !isProcessing) startRecordingSession(true);
+              if (!isRecording && !isProcessing) startRecordingSession();
               else if (isRecording && isPaused) resumeRecordingSession();
               pipVideo.play().catch(() => {});
             });
@@ -1910,73 +2304,126 @@
       }
     }
 
+    function startBackgroundPipRender() {
+      if (pipBgRenderInterval) clearInterval(pipBgRenderInterval);
+      pipBgRenderInterval = setInterval(() => {
+        if (!isPipActive) return;
+        sampleLiveAudioLevel();
+        if (isRecording && !isPaused) onTimerTick();
+        if (document.hidden) {
+          phase += 0.25;
+          updateBarsArray(miniCurrent, 16, isRecording && !isPaused, isProcessing, 22);
+          drawFloatingPipCanvas(isRecording && !isPaused, isProcessing);
+          currentAudioLevel *= 0.85;
+        }
+      }, 140);
+    }
+
+    function stopBackgroundPipRender() {
+      if (pipBgRenderInterval) { clearInterval(pipBgRenderInterval); pipBgRenderInterval = null; }
+    }
+
+    function updatePipBannerState(active) {
+      isPipActive = active;
+      if (active) {
+        btnLaunchPipBanner.classList.add('active-pip');
+        pipBannerTitle.textContent = '✓ Cápsula PiP Flotando Activa';
+        pipBannerDesc.textContent = 'Ya puedes ir a WhatsApp. Toca aquí si quieres cerrarla.';
+        startBackgroundPipRender();
+      } else {
+        btnLaunchPipBanner.classList.remove('active-pip');
+        pipBannerTitle.textContent = 'Flotar Cápsula sobre WhatsApp / Apps';
+        pipBannerDesc.textContent = 'Saca la píldora arrastrable fuera de Safari con ❚❚ para transcribir y ▶ para nueva toma';
+        stopBackgroundPipRender();
+        if (!isRecording && !isProcessing) {
+          releaseMicStreamCompletely();
+        }
+      }
+    }
+
+    // Pre-calentar stream PiP en primer toque (preserva el token de gesto de iOS Safari)
     window.addEventListener('pointerdown', () => {
       if (!pipStreamInitialized) ensurePipStreamReady();
-    }, { once: true, passive: true });
+    }, { passive: true });
+    btnPillPip.addEventListener('pointerdown', () => ensurePipStreamReady(), { passive: true });
+    btnLaunchPipBanner.addEventListener('pointerdown', () => ensurePipStreamReady(), { passive: true });
 
     pipVideo.addEventListener('pause', () => {
       if (isPipActive && isRecording && !isProcessing) {
         stopRecordingAndTranscribe();
-        setTimeout(() => {
-          if (isPipActive) pipVideo.play().catch(() => {});
-        }, 200);
       }
     });
 
-    pipVideo.addEventListener('enterpictureinpicture', () => { isPipActive = true; });
-    pipVideo.addEventListener('leavepictureinpicture', () => { isPipActive = false; });
+    pipVideo.addEventListener('play', () => {
+      if (isPipActive && !isRecording && !isProcessing) {
+        startRecordingSession();
+      }
+    });
+
+    pipVideo.addEventListener('enterpictureinpicture', () => updatePipBannerState(true));
+    pipVideo.addEventListener('leavepictureinpicture', () => updatePipBannerState(false));
     pipVideo.addEventListener('webkitpresentationmodechanged', () => {
-      isPipActive = (pipVideo.webkitPresentationMode === 'picture-in-picture');
+      updatePipBannerState(pipVideo.webkitPresentationMode === 'picture-in-picture');
     });
 
     async function launchPictureInPicturePill() {
+      const localKey = getLocalApiKey();
+      if (!localKey && !serverHasApiKey) {
+        openKeyModal();
+        return;
+      }
+
       const ready = ensurePipStreamReady();
       if (!ready) {
-        tabBtnShortcut.click();
-        showIslandToast('Usa el Atajo Nativo iOS en esta pestaña');
+        showIslandToast('Tu navegador no soportó PiP; usa el Estudio aquí');
         return;
       }
 
       pipVideo.play().catch(() => {});
 
       try {
+        // IMPORTANTE iOS Safari: llamar webkitSetPresentationMode SINCRÓNICAMENTE antes de await getUserMedia
         if (pipVideo.webkitSupportsPresentationMode && typeof pipVideo.webkitSetPresentationMode === 'function') {
           const nextMode = pipVideo.webkitPresentationMode === 'picture-in-picture' ? 'inline' : 'picture-in-picture';
           pipVideo.webkitSetPresentationMode(nextMode);
-          isPipActive = (nextMode === 'picture-in-picture');
-          if (isPipActive && !isRecording && !isProcessing) {
-            startRecordingSession(Boolean(txtResult.value.trim()));
+          const nowPip = (nextMode === 'picture-in-picture');
+          updatePipBannerState(nowPip);
+          if (nowPip && !isRecording && !isProcessing) {
+            await startRecordingSession();
           }
           return;
         }
 
         if (document.pictureInPictureElement) {
           await document.exitPictureInPicture();
-          isPipActive = false;
+          updatePipBannerState(false);
           return;
         }
 
         if (pipVideo.requestPictureInPicture) {
           await pipVideo.requestPictureInPicture();
-          isPipActive = true;
+          updatePipBannerState(true);
           if (!isRecording && !isProcessing) {
-            startRecordingSession(Boolean(txtResult.value.trim()));
+            await startRecordingSession();
           }
           return;
         }
 
         tabBtnShortcut.click();
       } catch (e) {
-        tabBtnShortcut.click();
+        showIslandToast('Toca de nuevo ⧉ para activar la ventana PiP');
       }
     }
 
     btnPillPip.addEventListener('click', launchPictureInPicturePill);
     btnLaunchPipBanner.addEventListener('click', launchPictureInPicturePill);
 
-    // Loop de Ondas Apple Voice Memos a 60 FPS
+    // =====================================================
+    // LOOP VISUALIZADOR APPLE VOICE MEMOS 60/120 FPS
+    // =====================================================
     function animateWaveform() {
       phase += 0.15;
+      sampleLiveAudioLevel();
       const activeRec = isRecording && !isPaused;
 
       updateBarsArray(mainCurrent, 38, activeRec, isProcessing, 60);
@@ -1985,7 +2432,7 @@
       drawAppleBars(mainCanvas, mainCurrent, activeRec, isProcessing);
       drawAppleBars(miniCanvas, miniCurrent, activeRec, isProcessing);
 
-      if (isPipActive || pipStreamInitialized) {
+      if (isPipActive) {
         drawFloatingPipCanvas(activeRec, isProcessing);
       }
 
@@ -2057,11 +2504,10 @@
     }
 
     (function init() {
-      const savedText = localStorage.getItem(STORAGE_TEXT_BACKUP);
-      if (savedText) {
-        txtResult.value = savedText;
-        updateWordCount();
-      }
+      updateLangChipUI();
+      renderHistory();
+      updateWordCount();
+      syncButtonsUI();
       checkApiConnectionStatus();
       requestAnimationFrame(animateWaveform);
     })();

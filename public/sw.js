@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transcriptor-iphone-pro-v1';
+const CACHE_NAME = 'transcriptor-iphone-pro-v3';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

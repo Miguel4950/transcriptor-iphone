@@ -110,7 +110,7 @@ function detectAudioFormat(buffer, contentTypeHeader) {
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-groq-api-key');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-groq-api-key, x-whisper-language');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -119,6 +119,8 @@ export default async function handler(req, res) {
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const wantPlainText = urlObj.searchParams.get('format') === 'text';
   const queryKey = (urlObj.searchParams.get('key') || '').trim();
+  const rawLang = (urlObj.searchParams.get('language') || req.headers['x-whisper-language'] || '').trim().toLowerCase();
+  const language = (rawLang === 'es' || rawLang === 'en') ? rawLang : '';
 
   if (req.method === 'GET') {
     const hasServerKey = Boolean(process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim().length > 10);
@@ -168,6 +170,10 @@ export default async function handler(req, res) {
       'utf-8'
     );
 
+    const langField = language
+      ? `${crlf}--${boundary}${crlf}Content-Disposition: form-data; name="language"${crlf}${crlf}${language}`
+      : '';
+
     const partFields = Buffer.from(
       `${crlf}--${boundary}${crlf}` +
       `Content-Disposition: form-data; name="model"${crlf}${crlf}` +
@@ -178,6 +184,7 @@ export default async function handler(req, res) {
       `${crlf}--${boundary}${crlf}` +
       `Content-Disposition: form-data; name="response_format"${crlf}${crlf}` +
       `json` +
+      langField +
       `${crlf}--${boundary}--${crlf}`,
       'utf-8'
     );
